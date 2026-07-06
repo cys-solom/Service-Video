@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة فيديوهات Gemini Pro</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f3e9d2;
+    --board:#3a2b1a;
+    --ink:#241c12;
+    --ink-soft:#4a3f30;
+    --teal:#1f5c56;
+    --mustard:#d8a12a;
+    --red:#a8332a;
+  }
+
+  *{ box-sizing:border-box; }
+
+  body{
+    margin:0;
+    padding:40px 20px 20px;
+    font-family:'Cairo', sans-serif;
+    background:
+      repeating-linear-gradient(45deg, rgba(0,0,0,0.04) 0 2px, transparent 2px 6px),
+      radial-gradient(circle at 30% 20%, #4a3720, var(--board));
+    color:var(--ink);
+    min-height:100vh;
+  }
+
+  header{
+    text-align:center;
+    margin-bottom:40px;
+  }
+
+  .brand{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+    width:max-content;
+    max-width:90%;
+    margin:0 auto 30px;
+    padding:10px 22px;
+    background:var(--paper);
+    border-radius:50px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.35);
+    text-decoration:none;
+    transition:transform .15s ease;
+  }
+  .brand:hover{ transform:translateY(-2px); }
+  .brand-icon{ width:42px; height:42px; flex:none; }
+  .brand-text{
+    font-family:'Aref Ruqaa', serif;
+    font-weight:700;
+    font-size:26px;
+    letter-spacing:.3px;
+    color:var(--teal);
+    line-height:1;
+  }
+  .brand-hub{ color:var(--red); }
+  .tape{
+    display:inline-block;
+    background:var(--paper);
+    padding:22px 34px;
+    border-radius:4px;
+    box-shadow:0 10px 24px rgba(0,0,0,0.35);
+    max-width:640px;
+    position:relative;
+  }
+  .tape h1{
+    font-family:'Aref Ruqaa', serif;
+    font-size:30px;
+    margin:0 0 12px;
+    color:var(--red);
+  }
+  .tape p{
+    margin:0;
+    font-size:15px;
+    line-height:1.9;
+    color:var(--ink-soft);
+  }
+
+  .subscribe-flag{
+    display:inline-block;
+    margin-top:4px;
+    font-family:'Aref Ruqaa', serif;
+    font-size:18px;
+    font-weight:700;
+    color:#fff;
+    background:var(--teal);
+    padding:12px 30px;
+    text-decoration:none;
+    border-radius:2px;
+    box-shadow:0 6px 14px rgba(0,0,0,0.35);
+    transition:transform .15s ease;
+  }
+  .subscribe-flag:hover{ transform:translateY(-2px); }
+
+  .board{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(320px, 1fr));
+    gap:28px;
+    max-width:1200px;
+    margin:0 auto;
+  }
+
+  .card{
+    background:var(--paper);
+    padding:26px 24px 24px;
+    border-radius:4px;
+    box-shadow:0 12px 26px rgba(0,0,0,0.4);
+    position:relative;
+    text-align:center;
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .card:hover{
+    transform:translateY(-4px) rotate(-.4deg);
+    box-shadow:0 18px 34px rgba(0,0,0,0.5);
+  }
+
+  .pin{
+    position:absolute;
+    top:-12px;
+    left:50%;
+    transform:translateX(-50%);
+    width:20px;
+    height:20px;
+    border-radius:50%;
+    box-shadow:0 3px 6px rgba(0,0,0,0.4), inset 0 2px 3px rgba(255,255,255,0.5);
+  }
+  .pin.red{ background:radial-gradient(circle at 35% 30%, #d85, var(--red)); }
+  .pin.teal{ background:radial-gradient(circle at 35% 30%, #4aa, var(--teal)); }
+  .pin.mustard{ background:radial-gradient(circle at 35% 30%, #fd8, var(--mustard)); }
+
+  .card h2{
+    font-family:'Aref Ruqaa', serif;
+    font-size:26px;
+    line-height:1.4;
+    margin:6px 0 6px;
+    color:var(--red);
+  }
+  .card .desc{
+    font-size:14px;
+    line-height:1.7;
+    margin:0 0 16px;
+    color:var(--ink-soft);
+  }
+
+  .tools{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:6px;
+    margin-bottom:16px;
+  }
+  .tools span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    background:rgba(31,92,86,0.1);
+    color:var(--teal);
+    border:1px solid rgba(31,92,86,0.3);
+    padding:4px 9px;
+    border-radius:2px;
+  }
+
+  .card ul{
+    margin:0 auto 20px;
+    padding:0;
+    list-style:none;
+    display:inline-block;
+    text-align:right;
+  }
+  .card li{
+    position:relative;
+    padding-right:24px;
+    margin-bottom:9px;
+    font-size:14.5px;
+    line-height:1.7;
+    color:var(--ink-soft);
+  }
+  .card li::before{
+    content:"✓";
+    position:absolute;
+    right:0; top:0;
+    color:var(--mustard);
+    font-weight:800;
+  }
+
+  .watch{
+    display:inline-block;
+    font-weight:700;
+    font-size:14px;
+    color:#fff;
+    background:var(--red);
+    padding:9px 20px;
+    text-decoration:none;
+    border-radius:2px;
+    box-shadow:0 4px 8px rgba(0,0,0,0.25);
+  }
+  .watch:hover{ background:#8f2b21; }
+
+  footer{
+    text-align:center;
+    margin-top:60px;
+    color:rgba(255,244,222,0.75);
+    font-size:13px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .card{ transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="#" class="brand" aria-label="Service Hub">
+    <svg class="brand-icon" viewBox="0 0 64 64" role="img" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <!-- روابط الشبكة -->
+      <g stroke="var(--mustard)" stroke-width="2.4" stroke-linecap="round">
+        <line x1="32" y1="32" x2="32" y2="12"/>
+        <line x1="32" y1="32" x2="49.3" y2="42"/>
+        <line x1="32" y1="32" x2="14.7" y2="42"/>
+      </g>
+      <!-- العُقد الطرفية -->
+      <circle cx="32" cy="12" r="6" fill="var(--red)"/>
+      <circle cx="49.3" cy="42" r="6" fill="var(--red)"/>
+      <circle cx="14.7" cy="42" r="6" fill="var(--red)"/>
+      <!-- العقدة المركزية (الهَب) -->
+      <circle cx="32" cy="32" r="11" fill="var(--teal)"/>
+      <circle cx="32" cy="32" r="4.4" fill="var(--paper)"/>
+    </svg>
+    <span class="brand-text">Service<span class="brand-hub"> Hub</span></span>
+  </a>
+
+  <div class="tape">
+    <h1>الفيديوهات التعليمية لباقة Google AI Pro</h1>
+    <p>مجموعة فيديوهات بتشرحلك أدوات الذكاء الاصطناعي اللي جوه <strong>باقة Google AI Pro</strong>.<br>
+    من <strong>Gemini</strong> وأدواته، لـ <strong>NotebookLM</strong>، لـ <strong>Antigravity</strong> — كل فيديو بياخدك خطوة بخطوة عشان تستغل الباقة صح.</p>
+  </div>
+</header>
+
+<div class="board" id="board"></div>
+
+<div style="text-align:center; margin-top:50px;">
+  <a class="subscribe-flag" id="subscribeBtn" dir="rtl" target="_blank" rel="noopener"
+     href="https://wa.me/201141661320?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%D8%8C%20%D8%A3%D8%B1%D8%BA%D8%A8%20%D9%81%D9%8A%20%D8%B7%D9%84%D8%A8%20%D8%A8%D8%A7%D9%82%D8%A9%20Google%20AI%20Pro"
+  >اطلب باقة <bdi>Google AI Pro</bdi> عبر واتساب</a>
+</div>
+
+<footer>تحديث مستمر — بنضيف فيديو جديد كل ما نلاقي أداة تستاهل</footer>
+
+<script>
+// ======= بيانات الفيديوهات =======
+// لإضافة فيديو جديد: انسخ عنصر وغيّر القيم. الألوان بتتكرر تلقائي (red / teal / mustard)
+const videos = [
+  {
+    title: "Gemini AI",
+    desc: "شغّل جميناي وكل أدواته واربطهم ببعض في مكان واحد",
+    link: "https://youtu.be/3H_IV-0VHQU?si=B2om53OkmJyjhpnc",
+    tools: ["Gemini", "Canvas", "Pin me", "Nano Banana Pro", "Veo 3.1", "Deep Research", "Gems", "NotebookLM"],
+    points: [
+      "اتعلم تلخّص كتب وملفات ضخمة برسوم بيانية تفاعلية",
+      "اتعلم تعمل ألعاب بالكود وتنشرها مجاناً أونلاين",
+      "اتعلم تصمّم إنفوجرافيك عربي احترافي في ثواني",
+      "اتعلم تحوّل فيديو لـ Prompt يولّد مشهد مشابه",
+      "اتعلم تبني مساعد شخصي (Gem) لمهامك المتكررة",
+      "اتعلم تربط NotebookLM كقاعدة معرفة يقترح منها Gemini أفكار"
+    ]
+  },
+  {
+    title: "NotebookLM",
+    desc: "حوّل أي مصدر — فيديو، PDF، أو رابط — لمعرفة منظمة تستخدمها زي ما تحب",
+    link: "https://youtu.be/BQFdjQ2nyAs?si=P6FBtC11isz8-tTo",
+    tools: ["NotebookLM", "Gemini AI", "Audio Overview", "Mind Map", "Flashcards", "Quizzes", "Slide Deck"],
+    points: [
+      "تلخيص فيديوهات وملفات PDF بدقة عالية من غير هلوسة",
+      "تحويل أي مصدر لاختبارات وبطاقات استذكار جاهزة",
+      "عمل خريطة ذهنية توضح مسار تعلم أي تقنية خطوة بخطوة",
+      "التحضير لانترفيو تقني بربط سيرتك الذاتية بالوظيفة المطلوبة",
+      "توليد بودكاست صوتي بالعربي والإنجليزي من مصادرك مباشرة",
+      "تلخيص كتب ضخمة لمرجع سريع تدور فيه بدل قراءة الكتاب كامل"
+    ]
+  },
+  {
+    title: "Google Antigravity",
+    desc: "اتعلمه خطوة بخطوة وأتقنه، وابني بيه تطبيق كامل من غير كود",
+    link: "https://youtu.be/t7V_A1Y-nvs?si=AgberBRuLoshNTlg",
+    tools: ["Google Antigravity", "Gemini", "Claude", "n8n", "GitHub", "Docker", "Vercel"],
+    points: [
+      "تثبيت وإعداد Antigravity و Node.js من الصفر للبدء",
+      "بناء خطة عمل (SOP) بالذكاء الاصطناعي قبل كتابة أي كود",
+      "تصميم واجهة مستخدم احترافية بالاستعانة بصورة مرجعية",
+      "إدارة أكتر من وكيل ذكاء اصطناعي شغالين على مهام متوازية",
+      "ربط الواجهة بمسار أتمتة عبر n8n لتحويل الصوت لنص تلقائياً",
+      "رفع المشروع على GitHub وربطه بـ Docker باستخدام MCP",
+      "نشر التطبيق النهائي على Vercel ليصبح متاح للجميع"
+    ]
+  },
+  {
+    title: "Google Flow",
+    desc: "خلي وشك وصوتك بطل فيديوهاتك",
+    link: "https://youtu.be/icbDrRj5rJk?si=P9oJEV-I1lCTHNBa",
+    tools: ["Google Flow", "Omni Flash", "Nano Banana Pro", "Avatars", "Creative Agent", "Characters", "Whisk"],
+    points: [
+      "عمل أفاتار بوشك وصوتك الحقيقي من خلال مسح QR Code",
+      "التكلم مع الوكيل الذكي بالعربي لتصميم إعلان كامل أو تعديل صورة",
+      "بناء شخصية ثابتة (شكل، صوت، طباع) تستخدمها في أي فيديو جديد",
+      "دمج مقاطع قصيرة في فيديو أو إعلان واحد عبر التايم لاين",
+      "بناء تطبيق ذكاء اصطناعي مخصص جوه المنصة ومشاركة رابطه",
+      "استخدام Storyboard Studio لتجهيز سيناريو وشخصيات ومشاهد قبل التصوير"
+    ]
+  }
+];
+
+const pinColors = ["red","teal","mustard"];
+const board = document.getElementById('board');
+
+videos.forEach((v, i) => {
+  const card = document.createElement('div');
+  card.className = 'card';
+
+  const pin = document.createElement('div');
+  pin.className = 'pin ' + pinColors[i % pinColors.length];
+  card.appendChild(pin);
+
+  const h2 = document.createElement('h2');
+  h2.textContent = v.title;
+  card.appendChild(h2);
+
+  if (v.desc) {
+    const desc = document.createElement('p');
+    desc.className = 'desc';
+    desc.textContent = v.desc;
+    card.appendChild(desc);
+  }
+
+  const toolsWrap = document.createElement('div');
+  toolsWrap.className = 'tools';
+  v.tools.forEach(t => {
+    const s = document.createElement('span');
+    s.textContent = t;
+    toolsWrap.appendChild(s);
+  });
+  card.appendChild(toolsWrap);
+
+  const ul = document.createElement('ul');
+  v.points.forEach(p => {
+    const li = document.createElement('li');
+    li.textContent = p;
+    ul.appendChild(li);
+  });
+  card.appendChild(ul);
+
+  const a = document.createElement('a');
+  a.className = 'watch';
+  a.href = v.link;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.textContent = 'شاهد الفيديو';
+  card.appendChild(a);
+
+  board.appendChild(card);
+});
+</script>
+</body>
+</html>
